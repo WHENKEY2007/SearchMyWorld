@@ -2,15 +2,18 @@
 
 # 🌐 SearchMyWorld
 
+### **iQOO Builders Cup – India Edition | Track: Productivity**
+
 **"You don't need to remember where you saved it. Your AI remembers."**
 
-*A Privacy-First, Local-First Personal Digital Memory & Hybrid Information Retrieval System for Windows.*
+*An AI-Native, 100% Offline Personal Digital Memory & Hybrid Information Retrieval Engine — Working Local Core with Mobile-First & iQOO 16 Round 2 Roadmap.*
 
+[![Hackathon](https://img.shields.io/badge/iQOO_Builders_Cup-India_Edition-FF6A00?style=for-the-badge)](https://iqoobuilderscup.reskilll.com/)
+[![Track](https://img.shields.io/badge/Track-Productivity-0F766E?style=for-the-badge)](https://iqoobuilderscup.reskilll.com/)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA_Accelerated-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
 [![SQLite](https://img.shields.io/badge/SQLite-FTS5_BM25-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25_Offline-success?style=for-the-badge)](https://github.com/WHENKEY2007/SearchMyWorld)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
@@ -21,45 +24,68 @@
 
 ## 📖 Table of Contents
 
-- [Overview](#-overview)
-- [Key Features](#-key-features)
+- [Hackathon Alignment (iQOO Builders Cup)](#-hackathon-alignment-iqoo-builders-cup)
+- [Overview: Problem & Solution](#-overview-problem--solution)
+- [Key Features (Implemented Today)](#-key-features-implemented-today)
 - [System Architecture](#-system-architecture)
+- [Mobile-First & iQOO 16 Roadmap (Round 2 & Finale)](#-mobile-first--iqoo-16-roadmap-round-2--finale)
 - [The 9 Dedicated Workspaces](#-the-9-dedicated-workspaces)
 - [Technology Stack](#-technology-stack)
 - [Getting Started](#-getting-started)
   - [Prerequisites](#prerequisites)
   - [One-Click Launch (Recommended)](#one-click-launch-recommended)
-  - [Manual Developer Setup](#manual-developer-setup)
+  - [Desktop Shell & Manual Developer Setup](#desktop-shell--manual-developer-setup)
+  - [Tests & Reproducible Benchmarks](#tests--reproducible-benchmarks)
+- [Repository Structure](#-repository-structure)
 - [Engineering Highlights](#-engineering-highlights)
 - [Privacy & Security Guarantees](#-privacy--security-guarantees)
+- [Demo & Submission Links](#-demo--submission-links)
 - [License](#-license)
 
 ---
 
-## 🌟 Overview
+## 🏆 Hackathon Alignment (iQOO Builders Cup)
 
-Developers, researchers, and students routinely generate thousands of scattered digital artifacts: lecture slides, code screenshots, error logs, project proposals, architectural diagrams, and documentation across `Downloads`, `Desktop`, and local drives. 
-
-Traditional desktop search is fundamentally broken—it relies on exact filename matches or brittle keyword lookups. If you saved an architecture design as `diagram_final_v2.png`, standard search can never help you find *"the document discussing database sharding"*.
-
-**SearchMyWorld** bridges this gap:
-- **Understands Content, Not Just Names:** Reads inside PDFs, Word documents, PowerPoint presentations, Markdown, and text files.
-- **Reads Images via Local OCR:** Transcribes and indexes text within screenshots, whiteboard sketches, terminal errors, and infographics.
-- **Hybrid Retrieval (RRF $k=60$):** Combines probabilistic lexical search (SQLite FTS5 BM25) with dense semantic vector embeddings (`all-MiniLM-L6-v2`) in CUDA VRAM.
-- **Flagship Project Reconstruction:** Automatically assembles scattered notes into an evidence-backed chronological project development history with multi-tier status auditing.
-- **100% Offline & Private:** Zero cloud dependencies, zero telemetry, and zero document uploads.
+| Requirement | How SearchMyWorld Addresses It |
+| :--- | :--- |
+| **Event & Platform** | **iQOO Builders Cup – India Edition** ([Reskilll Portal](https://iqoobuilderscup.reskilll.com/)) |
+| **Selected Track** | **Productivity** — Eliminating manual folder hunting, turning opaque screenshots into searchable knowledge, and reconstructing scattered project context in milliseconds. |
+| **AI-Native Build Quality** | Not a cloud LLM wrapper. Runs **on-device** dense embeddings (`all-MiniLM-L6-v2`), **RapidOCR (ONNX Runtime)**, **SQLite FTS5 BM25**, **Reciprocal Rank Fusion ($k=60$)**, and optional local **Ollama / llama.cpp** synthesis with deterministic grounded fallback. |
+| **Technical Depth** | Decoupled FastAPI + SQLite WAL architecture, binary `float32` vector storage, SHA-256 incremental indexing, 5-tier evidence-backed project reconstruction, and dual-axis temporal parsing. |
+| **Mobile-First & iQOO 16 Path** | **Round 1** ships the complete, runnable local-first AI engine and UI. **Round 2 & Grand Finale** port the lightweight ONNX/SQLite pipeline onto Android / **iQOO 16** with NNAPI/NPU acceleration and local Phone ↔ PC memory sync (detailed in [Mobile-First & iQOO 16 Roadmap](#-mobile-first--iqoo-16-roadmap-round-2--finale)). |
 
 ---
 
-## ✨ Key Features
+## 🌟 Overview: Problem & Solution
 
-- **🚀 Hybrid Semantic & Lexical Retrieval:** State-of-the-art Reciprocal Rank Fusion ($k=60$) guarantees that exact keywords (e.g. error codes, variable names) and conceptual queries (e.g. *"how does authentication work?"*) rank at the very top.
-- **⚡ Hardware-Accelerated Vector Embeddings:** Uses PyTorch with native CUDA execution on NVIDIA RTX GPUs, with automatic seamless fallback to CPU when dedicated GPUs are unavailable.
-- **🔍 100% Local Optical Character Recognition (OCR):** Powered by RapidOCR and ONNX Runtime, converting images and screenshots into searchable text locally.
-- **📑 Provenance & Page Accuracy:** Every snippet citations tracks source file paths, exact page numbers, slide indices, and similarity confidence scores.
-- **📂 Native Windows Desktop Integration:** Click directly on any retrieved file to launch it in its default desktop application (Word, Adobe Acrobat, Edge, Chrome, Photos).
-- **⏱️ Dual-Axis Chronological Timeline:** Distinguishes between filesystem modified timestamps and dates mentioned inside document text.
-- **🎨 Warm Editorial Porcelain UI:** Designed with classic editorial typography (**Instrument Serif**, **Plus Jakarta Sans**, **JetBrains Mono**), floating cards, and full Light/Dark mode support.
+### The Problem
+Students, developers, and professionals generate thousands of unorganized digital artifacts across `Downloads`, `Desktop`, messaging folders, and mobile screenshot galleries—lecture slides (`.pptx`), reports (`.pdf`), specs (`.docx`), notes (`.md`/`.txt`), receipts, and terminal/UI screenshots (`.png`/`.jpg`).
+
+Traditional device search is broken:
+- **Filename-bound:** Searching *"database sharding notes"* fails if the file was saved as `sync_v2_final.docx`.
+- **Screenshot-blind:** Images and phone screenshots remain unsearchable black boxes unless manually renamed.
+- **Privacy vs. Intelligence Dilemma:** Cloud AI assistants demand uploading sensitive personal, academic, or enterprise documents to third-party servers and incur per-token API costs.
+
+### The Solution
+**SearchMyWorld** is a **100% offline, privacy-first personal digital memory system**:
+1. **Reads Inside Content, Not Just Names:** Streams and chunks text with page/slide provenance from `.pdf`, `.docx`, `.pptx`, `.md`, and `.txt`.
+2. **Turns Screenshots into Interactive Visual Memory:** Extracts text and word-level polygon bounding boxes locally via RapidOCR (ONNX Runtime).
+3. **Hybrid Retrieval via Reciprocal Rank Fusion ($k=60$):** Fuses exact filename priority, SQLite FTS5 BM25 lexical matching, and 384-dimensional dense semantic similarity.
+4. **Reconstructs Project History:** Audits scattered notes into a 5-tier verifiable status breakdown with contradiction detection and grounded citations.
+5. **Zero Cloud Egress:** Every index, embedding, OCR pass, and query stays strictly on-device.
+
+---
+
+## ✨ Key Features (Implemented Today)
+
+- **🚀 Hybrid Lexical + Semantic Search (RRF $k=60$):** Finds both exact identifiers (error codes, variable names, filenames) and conceptual queries (*"how does authentication work?"*) with transparent match-reason explanations.
+- **🔍 Interactive Visual Memory (Local OCR):** Powered by `rapidocr-onnxruntime`, extracting text and polygon bounding boxes on-device with query-term highlighting, confidence inspection, click-to-copy words, and native clipboard image copy.
+- **🧩 Flagship Project Reconstruction Engine:** Assembles distributed project files into original idea extraction, key technical decisions, architectural evolution, conflict detection, and **5-tier feature status classification** (*Verified Implemented*, *In Progress*, *Pending*, *Proposed*, *Unknown*).
+- **🤖 Grounded Memory Assistant:** Answers questions across your entire indexed memory or a single focused document, citing source files and page numbers. Connects to local Ollama (`127.0.0.1:11434`) when running, with a deterministic extractive fallback offline so it never hallucinates unindexed facts.
+- **⏱️ Dual-Axis Chronological Timeline:** Separates physical filesystem timestamps from dates mentioned inside document text.
+- **🗂️ Smart Collections & SHA-256 Deduplication:** Groups indexed files into smart categories and detects duplicate files via cryptographic SHA-256 hashing for safe space reclamation.
+- **⚡ Real-Time Background Watcher & Incremental Sync:** Automatically watches configured folders (polling every 15s) and skips unchanged files via SHA-256 content hashes.
+- **🎨 Editorial Porcelain UI + Native Desktop Shell:** React 18 + TypeScript SPA with Light/Dark mode (`Instrument Serif`, `Plus Jakarta Sans`, `JetBrains Mono`), runnable in browser, PyWebView native window (`desktop/app.py`), or Tauri v2 wrapper (`desktop/tauri`).
 
 ---
 
@@ -67,41 +93,58 @@ Traditional desktop search is fundamentally broken—it relies on exact filename
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                    User Desktop & Browser Interface                     │
-│  - React 18 + TypeScript + Tailwind CSS                                 │
-│  - Mindly Warm Editorial Porcelain Aesthetic (Light & Dark Mode)        │
-│  - Single-Page Application (SPA) routing with instant offline load      │
+│                    Client & Native Shell Layer                          │
+│  - React 18 + TypeScript + Tailwind CSS (SPA served by FastAPI or Vite) │
+│  - PyWebView Native Shell (desktop/app.py) & Tauri v2 (desktop/tauri)   │
 └────────────────────────────────────┬────────────────────────────────────┘
-                                     │ REST API (127.0.0.1:8000)
+                                     │ REST JSON API (127.0.0.1:8000/api)
 ┌────────────────────────────────────▼────────────────────────────────────┐
-│                  FastAPI High-Throughput Backend                        │
+│                  FastAPI Asynchronous Core Engine                       │
 │                                                                         │
 │  ┌──────────────────────────────┐    ┌───────────────────────────────┐  │
 │  │     Document Extractors      │    │     Local AI & Embeddings     │  │
-│  │ - PyMuPDF (PDF streams)      │    │ - sentence-transformers       │  │
-│  │ - python-docx (Word)         │    │ - all-MiniLM-L6-v2 (384-dim)  │  │
-│  │ - python-pptx (Slides)       │    │ - PyTorch CUDA Acceleration   │  │
-│  │ - RapidOCR (Image Text)      │    │ - RapidOCR ONNX Engine        │  │
-│  │ - TXT / Markdown Chunker     │    │ - Reciprocal Rank Fusion      │  │
+│  │ - PyMuPDF (PDF pages)        │    │ - sentence-transformers       │  │
+│  │ - python-docx (Word/tables)  │    │ - all-MiniLM-L6-v2 (384-dim)  │  │
+│  │ - python-pptx (Slides)       │    │ - PyTorch (CUDA / CPU)        │  │
+│  │ - RapidOCR (Image + boxes)   │    │ - RapidOCR ONNX Runtime       │  │
+│  │ - TXT / Markdown Chunker     │    │ - Reciprocal Rank Fusion k=60 │  │
 │  └──────────────────────────────┘    └───────────────────────────────┘  │
 │                                                                         │
 │  ┌───────────────────────────────────────────────────────────────────┐  │
-│  │             Project Memory Reconstruction Engine                  │  │
-│  │ - 5-Tier Verifiable Evidence Status Classification                │  │
-│  │ - Multi-Document Contradiction & Evolution Analysis               │  │
-│  │ - Grounded Conversational Memory Assistant                        │  │
+│  │      Intelligence, Reconstruction & Grounded Assistant Layer      │  │
+│  │ - 5-Tier Verifiable Evidence Classification & Conflict Detection  │  │
+│  │ - Document Comparison & Dual-Axis Temporal Timeline               │  │
+│  │ - Grounded Chat (Local Ollama / Deterministic Extractive Fallback)│  │
 │  └───────────────────────────────────────────────────────────────────┘  │
 └────────────────────────────────────┬────────────────────────────────────┘
-                                     │ Local Disk I/O & WAL Mode
+                                     │ Local Disk I/O (SQLite WAL Mode)
 ┌────────────────────────────────────▼────────────────────────────────────┐
-│                 Local Storage & SQLite Database Engine                  │
-│  - Path: ~/.searchmyworld/searchmyworld.db                              │
-│  - SQLite FTS5 BM25 Full-Text Virtual Table (Porter Stemming)           │
-│  - Binary float32 BLOB Vector Storage (Cosine Similarity Index)         │
-│  - SHA-256 Incremental File Hashes (Zero redundant indexing)           │
-│  - 100% Offline • Zero Cloud Telemetry • Non-Destructive Storage        │
+│                 Local Storage & Hybrid Index Engine                     │
+│  - SQLite FTS5 Virtual Table (BM25 + Porter Stemming)                   │
+│  - Binary float32 Vector BLOBs (Vectorized NumPy Cosine Similarity)     │
+│  - OCR Polygon Bounding Boxes JSON & Image Metadata                     │
+│  - SHA-256 File Hashes for Incremental Re-indexing & Deduplication      │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
+
+---
+
+## 📱 Mobile-First & iQOO 16 Roadmap (Round 2 & Finale)
+
+> **Transparency Note for Evaluators:** The current repository delivers the **fully functional local-first backend, AI retrieval/OCR pipeline, React UI, and desktop shells** for Round 1 verification. Below is the **Round 2 (Dec 16–20) & Grand Finale (iQOO 16, Dec 26–27)** mobile-first execution roadmap built directly on this lightweight ONNX + SQLite architecture.
+
+### Why SearchMyWorld Belongs on a Smartphone
+Most personal information clutter originates on mobile: **screenshots of UPI receipts, lecture boards, error photos, downloaded PDFs, and WhatsApp documents**. Because SearchMyWorld already avoids heavy server-side vector databases and proprietary cloud APIs—relying instead on **SQLite FTS5 + compact ONNX/384-dim embeddings**—its retrieval stack maps naturally to flagship Android silicon like the **iQOO 16**.
+
+### Planned Mobile-First & iQOO 16 Architecture
+1. **Android Client & Local-Network Companion (Round 2):**
+   - Responsive mobile-first PWA / Android WebView client connecting over secure local LAN to the SearchMyWorld index, plus an Android background share-sheet & `DCIM/Screenshots` + `Download/` sync bridge.
+   - **Quick-Capture OCR:** Snap a whiteboard, printed invoice, or handwritten note with the phone camera → immediate on-device OCR indexing and semantic tagging.
+2. **On-Device Android AI Execution (Grand Finale on iQOO 16):**
+   - Export `all-MiniLM-L6-v2` (INT8/FP16 ONNX) and `RapidOCR` ONNX models to execute natively via **ONNX Runtime Mobile / Android NNAPI / Qualcomm QNN** on the iQOO 16 NPU.
+   - Store the identical SQLite WAL + FTS5 schema directly on Android internal storage for **100% airplane-mode mobile search**.
+3. **Cross-Device Phone ↔ PC Memory Sync:**
+   - Peer-to-peer encrypted Wi-Fi sync of SHA-256 deduplicated chunks and OCR metadata between an iQOO phone and a Windows workstation—delivering unified cross-device personal memory with zero cloud storage.
 
 ---
 
@@ -109,148 +152,173 @@ Traditional desktop search is fundamentally broken—it relies on exact filename
 
 | Workspace | Route | Description |
 | :--- | :--- | :--- |
-| **Dashboard** | `/` | Real-time control center tracking total indexed files, chunk counts, OCR records, active monitored folders, and storage health. |
-| **Smart Search** | `/search` | Natural language hybrid search combining BM25 keyword matching with dense semantic embeddings. Filter by `.pdf`, `.docx`, `.pptx`, or `.txt`. |
-| **Visual Memory** | `/visual` | Optical Character Recognition gallery allowing you to search text embedded inside screenshots, terminal outputs, diagrams, and photos. |
-| **My Files** | `/files` | Document manager displaying indexed metadata, file sizes, modification dates, and an interactive **Memory Chunks Inspector drawer**. |
-| **My Timeline** | `/timeline` | Chronological activity feed grouping files by month/year, cleanly separating filesystem timestamps from document internal dates. |
-| **Projects** | `/projects` | Dedicated workspaces to group documents, manage project file associations, and track decisions. |
-| **Project Reconstruction** | `/reconstruction` | **Flagship Engine:** Audits projects across 5 status tiers (*Proposed*, *In Progress*, *Verified Implemented*, *Pending*, *Unknown*) with cited evidence quotes. |
-| **AI Assistant** | `/assistant` | Grounded conversational assistant answering queries using only indexed files, citing source documents and page numbers. |
-| **Settings** | `/settings` | Manage monitored directories via the **Native Windows Folder Browser Dialog**, trigger manual re-indexing, or clear the search database. |
+| **Dashboard** | `/` | Control center displaying indexed file counts, chunks, OCR records, folder breakdowns, Smart Collections, bookmarks, and duplicate cleanup. |
+| **Smart Search** | `/search` | Hybrid natural-language and keyword search powered by RRF ($k=60$), with extension/type/date/folder/bookmark filters and match explanations. |
+| **Visual Memory** | `/visual` | OCR image gallery with interactive word bounding-box overlays, query highlighting, confidence tooltips, word click-to-copy, and image clipboard copy. |
+| **My Files** | `/files` | Indexed document explorer with metadata, tags, sorting, and an interactive **Memory Chunks Inspector**. |
+| **My Timeline** | `/timeline` | Chronological activity feed separating filesystem modification timestamps from dates extracted inside document text. |
+| **Projects** | `/projects` | Dedicated workspaces to group documents, associate project artifacts, and organize notes. |
+| **Project Reconstruction** | `/reconstruction` | Audits scattered documents across 5 evidence status tiers (*Verified Implemented*, *In Progress*, *Pending*, *Proposed*, *Unknown*) with citations and conflict alerts. |
+| **AI Assistant** | `/assistant` | Persistent conversational assistant grounded strictly in indexed local files (or a single focused document) with clickable source citations. |
+| **Settings** | `/settings` | Add/remove monitored directories, trigger incremental or full re-indexing, and manage the local database. |
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Backend & Machine Learning
-* **Language:** Python 3.11+
-* **Web Framework:** [FastAPI](https://fastapi.tiangolo.com) + [Uvicorn](https://www.uvicorn.org) (ASGI high-concurrency server)
-* **Embedding Model:** [`sentence-transformers`](https://www.sbert.net) (`all-MiniLM-L6-v2`, 384-dimensional dense vectors)
-* **Hardware Acceleration:** [PyTorch](https://pytorch.org) with NVIDIA CUDA 12.1+ support and automatic CPU fallback
-* **OCR Engine:** [`RapidOCR`](https://github.com/RapidAI/RapidOCR) with ONNX Runtime (100% offline text extraction)
-* **Parsers:** `PyMuPDF` (`fitz`), `python-docx`, `python-pptx`, `Pillow` (PIL)
-* **Validation & Schemas:** Pydantic v2
+### Backend & On-Device AI (`backend/requirements.txt`)
+- **Language & API:** Python 3.11+, [FastAPI](https://fastapi.tiangolo.com) (`>=0.110.0`), [Uvicorn](https://www.uvicorn.org) (`>=0.28.0`), Pydantic v2 (`>=2.6.0`)
+- **Embeddings:** [`sentence-transformers`](https://www.sbert.net) (`all-MiniLM-L6-v2`, 384-dim dense vectors), `transformers`, `numpy`, PyTorch (CUDA with automatic CPU fallback)
+- **Local OCR:** [`rapidocr-onnxruntime`](https://github.com/RapidAI/RapidOCR) (`>=1.3.8`), `Pillow` (`>=10.2.0`)
+- **Document Parsers:** `PyMuPDF` (`>=1.23.0`), `python-docx` (`>=1.1.0`), `python-pptx` (`>=0.6.23`)
 
-### Database & Information Retrieval
-* **Database Engine:** SQLite 3 in WAL (Write-Ahead Logging) mode
-* **Full-Text Search:** SQLite FTS5 with Porter Stemming and BM25 scoring
-* **Vector Search:** Direct binary float32 cosine similarity indexing
-* **Ranking Algorithm:** Reciprocal Rank Fusion (RRF, $k=60$)
-* **Change Detection:** Cryptographic SHA-256 file hashing for instantaneous incremental updates
+### Database & Retrieval
+- **Storage Engine:** SQLite 3 (WAL mode)
+- **Lexical Search:** SQLite FTS5 virtual table with BM25 ranking
+- **Vector Search:** Binary `float32` BLOB storage with vectorized NumPy cosine similarity
+- **Rank Fusion:** Reciprocal Rank Fusion (`rrf_k=60`) across filename, lexical, and semantic signals
+- **Change Detection:** Streaming SHA-256 file hashing
 
-### Frontend & User Interface
-* **Framework:** React 18 with TypeScript
-* **Build Tool:** Vite 5 (instant Hot Module Replacement, optimized static bundling)
-* **Styling:** Tailwind CSS with custom editorial design tokens
-* **Icons:** Lucide React
-* **Client-Side Routing:** React Router v6 with backend SPA fallback handler
+### Frontend & Desktop (`frontend/package.json`, `desktop/`)
+- **Web UI:** React 18, TypeScript 5, Vite 5, Tailwind CSS 3, React Router v6, Lucide React
+- **Desktop Wrappers:** PyWebView shell (`desktop/app.py`) and Tauri v2 configuration (`desktop/tauri/tauri.conf.json`)
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-* **Operating System:** Windows 10 or 11 (64-bit)
-* **Python:** Python 3.10 or 3.11 installed and added to system `PATH`
-* *(Optional)* **GPU:** NVIDIA discrete graphics card (RTX / GTX) for CUDA acceleration. A dedicated GPU is **not** required; the system runs seamlessly on CPU.
-
----
+- **Operating System:** Windows 10 or 11 (64-bit)
+- **Python:** Python 3.10+ (3.11+ recommended) added to system `PATH`
+- *(Optional)* **Node.js 18+:** Only needed if modifying or rebuilding the frontend (`frontend/dist` is already served by the backend when built)
+- *(Optional)* **NVIDIA GPU:** CUDA acceleration is used automatically when available; CPU fallback works out of the box
 
 ### One-Click Launch (Recommended)
 
 1. **Clone the repository:**
-   ```bash
+   ```powershell
    git clone https://github.com/WHENKEY2007/SearchMyWorld.git
    cd SearchMyWorld
    ```
 
 2. **Run the launcher:**
-   Double-click:
-   ```cmd
-   start.bat
-   ```
-   *or run in PowerShell:*
+   Double-click `start.bat`, or run in PowerShell:
    ```powershell
    .\start.ps1
    ```
 
-> **Note on First Run:**  
-> The script will automatically detect that you are running for the first time, create a virtual environment (`.venv`), install all required dependencies from `requirements.txt`, launch the backend, and open your browser at **`http://127.0.0.1:8000`**. You do **not** need Node.js or npm installed.
+> **First-Run Behavior:** The launcher automatically creates `backend\.venv`, installs Python dependencies from `backend\requirements.txt`, starts the FastAPI backend on `http://127.0.0.1:8000`, and opens SearchMyWorld in your browser.
+
+### Desktop Shell & Manual Developer Setup
+
+- **PyWebView Native Desktop Window:**
+  ```powershell
+  backend\.venv\Scripts\python.exe desktop\app.py
+  ```
+- **Manual Backend Server (API + Swagger at `http://127.0.0.1:8000/docs`):**
+  ```powershell
+  cd backend
+  python -m venv .venv
+  .\.venv\Scripts\activate
+  pip install -r requirements.txt
+  python run.py
+  ```
+- **Frontend Development Server (Vite HMR at `http://localhost:5173`):**
+  ```powershell
+  cd frontend
+  npm install
+  npm run dev
+  ```
+
+### Tests & Reproducible Benchmarks
+
+- **Run the automated backend test suite (`backend/tests/`):**
+  ```powershell
+  cd backend
+  .\.venv\Scripts\activate
+  pytest -v
+  ```
+- **Run the local reproducible benchmark suite (`backend/benchmark_suite.py`):**
+  ```powershell
+  cd backend
+  .\.venv\Scripts\activate
+  python benchmark_suite.py
+  ```
+  Measures database footprint, SQLite FTS5 BM25 latency, `all-MiniLM-L6-v2` query encoding latency, end-to-end RRF ($k=60$) hybrid search latency, and RapidOCR ONNX inference time on your hardware.
 
 ---
 
-### Manual Developer Setup
+## 📂 Repository Structure
 
-If you wish to modify the frontend code or run development servers:
-
-#### 1. Backend Setup
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r requirements.txt
-python run.py
-```
-*API and Swagger documentation will be live at `http://127.0.0.1:8000/docs`.*
-
-#### 2. Frontend Setup (Requires Node.js 18+)
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-*Vite dev server will be live at `http://localhost:5173`.*
-
-#### 3. Run Automated Tests
-```powershell
-cd backend
-.\.venv\Scripts\activate
-pytest -v
+```text
+SearchMyWorld/
+├── backend/
+│   ├── app/
+│   │   ├── database/         # SQLite WAL connection, schema, FTS5 & vector repository
+│   │   ├── extractors/       # PDF (PyMuPDF), DOCX, PPTX, TXT/MD, RapidOCR image extractors
+│   │   ├── models/           # Pydantic schemas
+│   │   ├── routers/          # FastAPI endpoints (search, files, projects, reconstruction, assistant, stats, timeline, folders, index)
+│   │   ├── services/         # Hybrid RRF search, embeddings, chunker, indexer, reconstruction, comparison, assistant, timeline
+│   │   ├── config.py         # Runtime & database path settings
+│   │   └── main.py           # FastAPI app, background watcher lifespan & SPA fallback
+│   ├── tests/                # Pytest test suite (backend, extractors, reconstruction, new features)
+│   ├── benchmark_suite.py    # Reproducible local latency & memory benchmark script
+│   ├── requirements.txt      # Backend Python dependencies
+│   └── run.py                # Uvicorn launcher
+├── frontend/
+│   ├── src/
+│   │   ├── api/              # Typed REST API client
+│   │   ├── components/       # TiltCard, FileActionMenu, FileTagList, Sidebar, Header
+│   │   ├── context/          # ThemeProvider (Light/Dark Porcelain & Onyx)
+│   │   └── pages/            # 9 workspace views
+│   └── package.json          # React 18 + Vite 5 + TypeScript dependencies
+├── desktop/
+│   ├── app.py                # PyWebView native desktop launcher
+│   └── tauri/                # Tauri v2 desktop configuration & Rust crate
+├── start.bat                 # Windows one-click setup & launch script
+├── start.ps1                 # PowerShell one-click setup & launch script
+└── README.md                 # Project & hackathon documentation
 ```
 
 ---
 
 ## ⚡ Engineering Highlights
 
-### 1. Reciprocal Rank Fusion (RRF)
-SearchMyWorld avoids arbitrary weight tuning between vector cosine distances and BM25 scores by implementing Reciprocal Rank Fusion (Cormack et al., SIGIR):
-$$\text{RRF Score}(d) = \sum_{m \in \{\text{BM25}, \text{Dense}\}} \frac{1}{k + r_m(d)}$$
-where $k=60$ and $r_m(d)$ represents the ordinal rank of document $d$ within retrieval system $m$. This guarantees that exact keyword hits (such as function signatures or variable names) are not overshadowed by broad semantic similarity.
+### 1. Multi-Signal Reciprocal Rank Fusion ($k=60$)
+Instead of fragile linear combinations across incompatible score distributions (unbounded BM25 vs. $[-1, 1]$ cosine similarity), SearchMyWorld fuses three ranked signals in `backend/app/services/search.py`:
 
-### 2. Comparative Matrix & Novelty Analysis
+$$\text{RRF Score}(d) = \left(\sum_{m \in M} \frac{w_m}{k + r_m(d)}\right) \times \beta(d)$$
 
-| Capability / Architecture | Standard OS Search (Windows/Spotlight) | Cloud RAG (NotebookLM/Custom RAG) | Microsoft Recall | **SearchMyWorld (This Project)** |
-| :--- | :---: | :---: | :---: | :---: |
-| **Search Paradigm** | Exact Substring & Filename | Pure Semantic Vector | OCR on Periodic Screen Capture | **Hybrid RRF (Lexical BM25 + Dense Semantic)** |
-| **Data Privacy & Egress** | Local (No AI) | ❌ Cloud Upload Required | ⚠️ Local Plaintext Database | **✅ 100% On-Device Air-Gapped Zero Egress** |
-| **Visual OCR Pipeline** | ❌ None | Cloud Vision API | Background Frame Capture | **✅ On-Demand Local RapidOCR (ONNX)** |
-| **Project State Auditing** | ❌ None | ⚠️ Prone to Hallucinations | ❌ None | **✅ 5-Tier Verifiable Evidence Reconstruction** |
-| **Operational Cost** | Free | Per-Token API Costs | Windows 11 Copilot+ PC only | **✅ 100% Free & Open-Source on Standard Laptops** |
+Where $k = 60$, $r_m(d)$ is the 1-indexed rank of chunk $d$ in modality $m$, signal weights are $w_{\text{filename}} = 2.5$, $w_{\text{semantic}} = 1.2$, and $w_{\text{lexical}} = 1.0$, and results matched by multiple modalities receive a consensus boost ($\beta = 1.6$).
 
-### 3. Empirical Benchmarks & Systems Complexity
+### 2. Architectural Comparison
 
-* **File Deduplication & Change Detection:** $O(1)$ amortized lookup using streaming SHA-256 hashing across 64KB blocks. Unchanged files skip re-parsing in $<0.2\text{ms}$.
-* **Lexical Indexing:** SQLite FTS5 with Porter Stemming and unicode61 tokenization ($<3\text{ms}$ query latency on 10,000+ chunks).
-* **Vector Inference:** PyTorch CUDA hardware acceleration with `sentence-transformers/all-MiniLM-L6-v2` producing normalized 384-dimensional unit vectors stored as float32 binary BLOBs.
-* **Hybrid Ranking Throughput:** Sub-50ms round-trip latency from query issuance to native desktop file dispatch.
+| Capability | Standard OS Search | Cloud AI / RAG | **SearchMyWorld** |
+| :--- | :---: | :---: | :---: |
+| **Retrieval Model** | Filename & substring | Semantic vector (cloud) | **Hybrid RRF ($k=60$): Filename + BM25 + 384-dim Vector** |
+| **Data Residency** | Local (no AI) | Cloud upload required | **100% On-Device / Zero Cloud Egress** |
+| **Screenshot Search** | None | Cloud Vision API | **Local RapidOCR (ONNX) + Word Bounding Boxes** |
+| **Project State Auditing** | None | Generic chat summaries | **5-Tier Evidence Classification + Conflict Detection** |
+| **API / Token Cost** | Free | Per-token usage fees | **Free (Zero API / Token Costs)** |
 
 ---
 
 ## 🛡️ Privacy & Security Guarantees
 
-* **Zero Cloud Telemetry:** No user documents, text snippets, queries, or image frames are ever transmitted over the internet.
-* **Non-Destructive Storage:** SearchMyWorld treats your filesystem as read-only. It never modifies, moves, renames, or deletes your original files.
-* **Database Isolation:** All search indexes and embeddings are stored locally in `~/.searchmyworld/` in your user directory, completely segregated from the application code.
+- **Zero Cloud Telemetry:** No user documents, text chunks, queries, or screenshots are transmitted to external APIs.
+- **Read-Only Document Ingestion:** Indexing reads your files without modifying or moving originals (deletion happens only when you explicitly reclaim duplicates).
+- **Isolated Local Index:** All SQLite indexes, FTS5 tables, OCR metadata, and vector BLOBs reside locally on your machine.
+
+---
+
+## 🔗 Demo & Submission Links
+
+- **Hackathon Portal:** [iQOO Builders Cup – India Edition (Reskilll)](https://iqoobuilderscup.reskilll.com/)
+- **Source Repository:** [github.com/WHENKEY2007/SearchMyWorld](https://github.com/WHENKEY2007/SearchMyWorld)
+- **Demo Video / Prototype Build:** *To be linked for Round 2 submission*
 
 ---
 
 ## 📄 License
 
-This project is open-source and licensed under the [MIT License](LICENSE).
-
----
-
-<div align="center">
-  <sub>Built with ❤️ for privacy-minded developers, researchers, and learners.</sub>
-</div>
+This project is open-source under the **MIT License**.
